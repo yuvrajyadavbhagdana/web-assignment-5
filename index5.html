@@ -1,0 +1,57 @@
+// ==============================
+//  Quiz Questions Array
+// ==============================
+const quizQuestions = [
+    { question: "What is the capital of India?",
+     answer: "delhi" },
+
+    { question: "Which language runs in a web browser?",
+     answer: "javascript" },
+
+    { question: "What keyword is used to declare a variable in JavaScript?",
+     answer: "let" },
+
+    { question: "Which method is used to convert text to lowercase?",
+     answer: "tolowercase" },
+
+    { question: "What does HTML stand for?",
+     answer: "hypertext markup language" }
+     
+];
+
+// ==============================
+//   Function to Run the Quiz
+// ==============================
+function runQuiz() {
+
+    let score = 0; // initialize score
+
+    for (let i = 0; i < quizQuestions.length; i++) {
+
+        // Get the current question
+        let userAnswer = prompt(quizQuestions[i].question);
+
+        // If user clicks cancel
+        if (userAnswer === null) {
+            alert("Quiz cancelled.");
+            return;
+        }
+
+        // Normalize input
+        userAnswer = userAnswer.toLowerCase().trim();
+
+        // Check answer
+        if (userAnswer === quizQuestions[i].answer) {
+            score++;
+            alert("Correct! 👍");
+        } else {
+            alert("Wrong ❌\nCorrect answer: " + quizQuestions[i].answer);
+        }
+    }
+
+    // Final score
+    alert("Quiz Finished!\nYour Score: " + score + " / " + quizQuestions.length);
+}
+
+// Run the quiz
+runQuiz();
